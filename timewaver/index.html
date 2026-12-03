@@ -710,10 +710,46 @@
   .tools-top .tools-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 0 8px;margin:0}
   .tools-top .tool-card{flex:0 0 72%;scroll-snap-align:start}
 }
+
+/* v5: events */
+.topbar .tb-ev{display:none}.topbar.has-ev .tb-ev{display:inline}.topbar.has-ev .tb-dev{display:none}
+.ev-home{padding:clamp(18px,3vw,28px) 0 0;background:#fff}
+.ev-home.past{display:none}
+.ev-band{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;background:linear-gradient(120deg,#fdf6e6,#fff);border:1.5px solid var(--gold);border-radius:var(--r);padding:16px 20px;transition:.25s}
+.ev-band:hover{box-shadow:0 18px 36px -24px rgba(194,138,46,.6);transform:translateY(-2px)}
+.ev-date{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:92px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px;text-align:center;line-height:1.25}
+.ev-date b{font-family:var(--display);font-size:1.25rem;font-weight:600}
+.ev-date span{font-size:.8rem;opacity:.85}.ev-date small{font-size:.75rem;color:var(--gold-soft);margin-top:2px}
+.ev-txt{display:flex;flex-direction:column;gap:2px}
+.ev-txt em{font-style:normal;font-size:.72rem;letter-spacing:.2em;color:var(--gold-deep);font-weight:600}
+.ev-txt b{font-family:var(--display);font-size:1.2rem;font-weight:500}
+.ev-txt small{color:var(--muted);font-size:.86rem}
+@media(max-width:700px){.ev-band{grid-template-columns:auto 1fr;gap:14px}.ev-go{grid-column:1/-1;justify-content:center}}
+.ev-sec{padding-top:clamp(28px,4vw,48px)}
+.ev-card{display:grid;grid-template-columns:130px 1fr;gap:24px;max-width:860px;margin:0 auto;background:#fff;border:1.5px solid var(--gold);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.ev-card .ev-date{align-self:start;padding:16px 12px}
+.ev-card .ev-date b{font-size:1.5rem}
+.ev-tag{display:inline-block;font-size:.75rem;letter-spacing:.1em;color:var(--gold-deep);background:rgba(224,177,88,.15);border-radius:999px;padding:.25em .9em;font-weight:600}
+.ev-card h2{margin:10px 0 4px;font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.ev-sub{color:var(--muted)}
+.ev-list{list-style:none;margin:16px 0;display:grid;gap:8px}
+.ev-list li{background:var(--paper);border-radius:12px;padding:10px 14px}
+.ev-list b{display:block;font-weight:500}.ev-list span{font-size:.88rem;color:var(--muted)}
+.ev-who{font-size:.93rem}.ev-who b{font-weight:500}.ev-who span{color:var(--muted)}
+.ev-info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0;font-size:.93rem}
+.ev-info dt{color:var(--muted)}
+.ev-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.ev-left{font-size:.85rem;color:var(--gold-deep)}
+.ev-done{display:none;font-weight:500;color:var(--muted)}
+.ev-card.past{opacity:.6;border-color:var(--line)}
+.ev-card.past .ev-open,.ev-card.past .ev-left{display:none}.ev-card.past .ev-done{display:inline}
+.ev-next{max-width:860px;margin:24px auto 0;text-align:center;background:var(--paper-2);border-radius:var(--r);padding:24px}
+.ev-next p{color:var(--muted);margin:6px 0 14px;font-size:.93rem}
+@media(max-width:700px){.ev-card{grid-template-columns:1fr}.ev-card .ev-date{flex-direction:row;gap:10px;justify-self:start}}
 </style>
 </head>
 <body>
-<div class="topbar"><span data-i18n="tb2">全新 · TimeWaver Mobile／Home 家用設備 · <a href="/devices/">預約免費視像示範 →</a></span></div>
+<div class="topbar"><span class="tb-ev" data-ev-end="2026-12-09T13:15:00+08:00" data-i18n="tb-ev">12月9日（三）樂齡健康工作坊 · 銅鑼灣 · <a href="/events/">立即報名 →</a></span><span class="tb-dev" data-i18n="tb2">全新 · TimeWaver Mobile／Home 家用設備 · <a href="/devices/">預約免費視像示範 →</a></span></div>
 
 <header>
   <input type="checkbox" id="burger-box" class="burger-box">
@@ -735,7 +771,12 @@
           <li><a href="/#everyday" data-i18n="m-oils2">天然精油</a></li>
           <li><a href="/gift/" data-i18n="m-gift">企業禮品訂製</a></li>
         </ul></li>
-      <li><a href="/#learn" data-i18n="nav-courses">課程</a></li>
+      <li class="dd"><button class="dd-btn" aria-expanded="false"><span data-i18n="nav-ce">課程與活動</span><i></i></button>
+        <ul class="dd-menu">
+          <li><a href="/events/"><span data-i18n="m-events">近期活動</span> <b class="new">NEW</b></a></li>
+          <li><a href="/#learn" data-i18n="e4-t">證書課程</a></li>
+          <li><a href="/lip/#class" data-i18n="e5-t">親子 DIY 班</a></li>
+        </ul></li>
       <li><a href="/tools/" data-i18n="nav-tools">免費工具</a></li>
       <li class="dd"><button class="dd-btn" aria-expanded="false"><span data-i18n="nav-about">關於</span><i></i></button>
         <ul class="dd-menu">
@@ -1580,6 +1621,41 @@ Object.assign(T, {
   'tl-wed':{'zh-Hant':'蛋白質 · 飲水量 · BMI 一次計','zh-Hans':'蛋白质 · 饮水量 · BMI 一次算','en':'Protein, water and BMI in one go'}
 });
 
+// ----- v5 (2026-12-03): events -----
+Object.assign(T, {
+  'tb-ev':{'zh-Hant':'12月9日（三）樂齡健康工作坊 · 銅鑼灣 · <a href="/events/">立即報名 →</a>','zh-Hans':'12月9日（三）乐龄健康工作坊 · 铜锣湾 · <a href="/events/">立即报名 →</a>','en':'9 Dec (Wed) Healthy Ageing Workshop · Causeway Bay · <a href="/events/">Register →</a>'},
+  'nav-ce':{'zh-Hant':'課程與活動','zh-Hans':'课程与活动','en':'Courses & events'},
+  'm-events':{'zh-Hant':'近期活動','zh-Hans':'近期活动','en':'Upcoming events'},
+  'ev-kicker':{'zh-Hant':'近期活動','zh-Hans':'近期活动','en':'Upcoming events'},
+  'ev-h1':{'zh-Hant':'工作坊及講座','zh-Hans':'工作坊及讲座','en':'Workshops & talks'},
+  'ev-lead':{'zh-Hant':'面對面實操，即學即用。名額有限，請用 WhatsApp 報名。','zh-Hans':'面对面实操，即学即用。名额有限，请用 WhatsApp 报名。','en':'Hands-on, in person, ready to use. Places are limited — register on WhatsApp.'},
+  'ev1-wd':{'zh-Hant':'星期三','zh-Hans':'星期三','en':'Wednesday'},
+  'ev1-tag':{'zh-Hant':'樂齡健康工作坊 · 2 小時實操','zh-Hans':'乐龄健康工作坊 · 2 小时实操','en':'Healthy Ageing Workshop · 2 hours, hands-on'},
+  'ev1-h':{'zh-Hant':'長壽也要郁得到、記得起','zh-Hans':'长寿也要动得了、记得起','en':'Live long — and stay moving and sharp'},
+  'ev1-sub':{'zh-Hant':'認識中風與腦退化 · 幫自己同屋企人打好底','zh-Hans':'认识中风与脑退化 · 帮自己和家人打好基础','en':'Understanding stroke and cognitive decline — a good foundation for you and your family'},
+  'ev1-short':{'zh-Hant':'樂齡健康工作坊 · 太極 × 精油雨滴體驗 · 銅鑼灣 · HK$100','zh-Hans':'乐龄健康工作坊 · 太极 × 精油雨滴体验 · 铜锣湾 · HK$100','en':'Healthy Ageing Workshop · tai chi × Raindrop oil experience · Causeway Bay · HK$100'},
+  'ev1-a':{'zh-Hant':'一齊耍套太極','zh-Hans':'一起打套太极','en':'Tai chi together'},
+  'ev1-ad':{'zh-Hant':'學識平衡、鍛鍊肌力、防跌實用技巧','zh-Hans':'学会平衡、锻炼肌力、防跌实用技巧','en':'Balance, strength and practical tips to prevent falls'},
+  'ev1-b':{'zh-Hant':'精油保養體驗','zh-Hans':'精油保养体验','en':'Essential oil care'},
+  'ev1-bd':{'zh-Hant':'雨滴療法實操 · 放鬆舒緩','zh-Hans':'雨滴疗法实操 · 放松舒缓','en':'Hands-on Raindrop Technique · relax and unwind'},
+  'ev1-c':{'zh-Hant':'實用健康分享','zh-Hans':'实用健康分享','en':'Practical health talk'},
+  'ev1-cd':{'zh-Hant':'認識中風與腦退化 · Dr. Debby 分享','zh-Hans':'认识中风与脑退化 · Dr. Debby 分享','en':'Understanding stroke and cognitive decline · sharing by Dr. Debby'},
+  'ev1-who':{'zh-Hant':'導師：','zh-Hans':'导师：','en':'With: '},
+  'ev1-j':{'zh-Hant':'（香薰治療師）','zh-Hans':'（香薰治疗师）','en':'(aromatherapist)'},
+  'ev1-bl':{'zh-Hant':'（顱底骨治療師）','zh-Hans':'（颅底骨治疗师）','en':'(craniosacral therapist)'},
+  'ev-where':{'zh-Hant':'地點','zh-Hans':'地点','en':'Venue'},
+  'ev1-place':{'zh-Hant':'銅鑼灣登龍街 1 號金融中心二期 20 樓活動室（銅鑼灣站 A 出口）','zh-Hans':'铜锣湾登龙街 1 号金融中心二期 20 楼活动室（铜锣湾站 A 出口）','en':'Activity Room, 20/F, 1 Tang Lung Street, Causeway Bay (Causeway Bay MTR, Exit A)'},
+  'ev-fee':{'zh-Hant':'費用','zh-Hans':'费用','en':'Fee'},
+  'ev1-fee':{'zh-Hant':'HK$100／1 人 · HK$150／2 人同行','zh-Hans':'HK$100／1 人 · HK$150／2 人同行','en':'HK$100 per person · HK$150 for two'},
+  'ev-join':{'zh-Hant':'WhatsApp 報名 →','zh-Hans':'WhatsApp 报名 →','en':'Register on WhatsApp →'},
+  'ev-limited':{'zh-Hant':'名額有限 · 歡迎同行','zh-Hans':'名额有限 · 欢迎同行','en':'Limited places · bring a friend'},
+  'ev-over':{'zh-Hant':'此活動已完結','zh-Hans':'此活动已结束','en':'This event has ended'},
+  'ev-more':{'zh-Hant':'詳情及報名 →','zh-Hans':'详情及报名 →','en':'Details & register →'},
+  'ev-next-h':{'zh-Hant':'想收到下一次活動通知？','zh-Hans':'想收到下一次活动通知？','en':'Want to hear about the next event?'},
+  'ev-next-p':{'zh-Hant':'WhatsApp 我留個名，有新工作坊或講座第一時間通知你。','zh-Hans':'WhatsApp 我留个名，有新工作坊或讲座第一时间通知你。','en':'Leave your name on WhatsApp and I’ll tell you first about new workshops and talks.'},
+  'ev-next-b':{'zh-Hant':'加入活動通知 →','zh-Hans':'加入活动通知 →','en':'Get event updates →'}
+});
+
 // ---- dropdown menu ----
 document.querySelectorAll('.dd-btn').forEach(btn=>{
   btn.addEventListener('click',e=>{
@@ -1661,6 +1737,16 @@ document.querySelectorAll('.yt[data-yt]').forEach(el=>{
   }
   render();
   document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{ if(i>=10) result(); else render(); },0)));
+})();
+
+// ---- events: hide/mark anything past its end time ----
+(function(){
+  const now=Date.now();
+  document.querySelectorAll('[data-ev-end]').forEach(el=>{
+    if(now>Date.parse(el.dataset.evEnd)) el.classList.add('past');
+  });
+  const tb=document.querySelector('.topbar');
+  if(tb){const ev=tb.querySelector('.tb-ev');if(ev&&!ev.classList.contains('past'))tb.classList.add('has-ev');}
 })();
 
 </script>
