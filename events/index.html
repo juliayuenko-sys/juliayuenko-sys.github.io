@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>近期活動：工作坊及講座｜Julia Yuen</title>
-<meta name="description" content="Julia Yuen 近期工作坊及講座：12月9日樂齡健康工作坊（銅鑼灣）— 太極平衡、精油雨滴體驗、認識中風與腦退化。WhatsApp 報名，名額有限。">
+<meta name="description" content="Julia Yuen 近期工作坊及講座（銅鑼灣）：樂齡健康工作坊；「鬆肩．潤膚．靜心」冬日減壓美肌公開班，3 件護膚品帶回家，HK$380，可同事／朋友包班。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
@@ -833,6 +833,32 @@
       </div>
     </article>
 
+    <!-- ══ 公開班系列：鬆肩．潤膚．靜心（data-ev-end＝最後一班完結；日期框自動顯示下一班） ══ -->
+    <article class="ev-card" data-ev-end="2027-03-24T17:00:00+08:00" data-ev-dates="2026-12-09,2026-12-30,2027-01-08,2027-01-27,2027-02-03,2027-02-26,2027-03-05,2027-03-10,2027-03-19,2027-03-24" style="margin-top:20px">
+      <div class="ev-date"><b>12月9日</b><span>星期三</span><small>1:00–5:00pm</small></div>
+      <div class="ev-body">
+        <span class="ev-tag">公開班 · 4 小時 · 3–8 人小班</span>
+        <h2>鬆肩．潤膚．靜心</h2>
+        <p class="ev-sub">冬日減壓美肌工作坊 · 一個下午，同朋友一齊放鬆，3 件護膚品帶回家</p>
+        <ul class="ev-list">
+          <li><b>潤唇膏</b><span>冬天唇部保濕，自選香味</span></li>
+          <li><b>面部按摩精華</b><span>配合手法，滋潤肌膚</span></li>
+          <li><b>舒緩肌肉按摩油</b><span>雨滴療法配方，肩頸腰背按摩</span></li>
+        </ul>
+        <dl class="ev-info">
+          <dt>日期</dt><dd>12/9、12/30、1/8、1/27、2/3、2/26、3/5、3/10、3/19、3/24（平日下午 1:00–5:00pm）</dd>
+          <dt>地點</dt><dd>銅鑼灣登龍街 1 號金朝陽中心 20 樓</dd>
+          <dt>費用</dt><dd>HK$380 一位，材料、茶點、講義全包</dd>
+          <dt>包班</dt><dd>同事／朋友 3–8 人，自選平日下午日期</dd>
+        </dl>
+        <div class="ev-cta">
+          <a class="btn btn-gold ev-open" href="/events/relax/">詳情及報名 →</a>
+          <span class="ev-left">3 人即成班 · 可包班</span>
+          <span class="ev-done">此系列已完結</span>
+        </div>
+      </div>
+    </article>
+
     <div class="ev-next">
       <h3 data-i18n="ev-next-h">想收到下一次活動通知？</h3>
       <p data-i18n="ev-next-p">WhatsApp 我留個名，有新工作坊或講座第一時間通知你。</p>
@@ -1503,6 +1529,13 @@ document.querySelectorAll('.yt[data-yt]').forEach(el=>{
   const now=Date.now();
   document.querySelectorAll('[data-ev-end]').forEach(el=>{
     if(now>Date.parse(el.dataset.evEnd)) el.classList.add('past');
+  });
+  // 公開班系列：日期框顯示下一班
+  const WD='日一二三四五六';
+  document.querySelectorAll('[data-ev-dates]').forEach(el=>{
+    const nx=el.dataset.evDates.split(',').find(d=>Date.parse(d+'T17:00:00+08:00')>now);
+    if(!nx)return;const [y,m,d]=nx.split('-').map(Number);const b=el.querySelector('.ev-date b'),sp=el.querySelector('.ev-date span');
+    if(b)b.textContent=m+'月'+d+'日';if(sp)sp.textContent='星期'+WD[new Date(y,m-1,d).getDay()];
   });
   const tb=document.querySelector('.topbar');
   if(tb){const ev=tb.querySelector('.tb-ev');if(ev&&!ev.classList.contains('past'))tb.classList.add('has-ev');}
