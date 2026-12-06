@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>近期活動：工作坊及講座｜Julia Yuen</title>
-<meta name="description" content="Julia Yuen 近期工作坊及講座（銅鑼灣）：樂齡健康工作坊；「鬆肩．潤膚．靜心」冬日減壓美肌公開班，3 件護膚品＋1 支調味精油帶回家，HK$480，可同事／朋友包班。">
+<meta name="description" content="Julia Yuen 近期工作坊及講座（銅鑼灣）：樂齡健康工作坊；「鬆肩．潤膚．靜心」冬日減壓美肌公開班，3 件護膚品＋1 支調味精油帶回家，HK$480，可朋友／同事包班。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
@@ -847,10 +847,10 @@
           <li><b>調味精油 5ml</b><span>自選一款，為茶飲、煮食添香</span></li>
         </ul>
         <dl class="ev-info">
-          <dt>日期</dt><dd>12/9、12/30、1/8、1/27、2/3、2/26、3/5、3/10、3/19、3/24（平日下午 2:00–5:00pm）</dd>
+          <dt>日期</dt><dd>12/9、12/30、1/8、1/27、2/3、2/26、3/5、3/10、3/19、3/24（平日下午 2:00–5:00pm；開班前 3 日截止報名）</dd>
           <dt>地點</dt><dd>銅鑼灣登龍街 1 號金朝陽中心 2 期 20 樓</dd>
           <dt>費用</dt><dd>HK$480 一位，材料、茶點、講義全包</dd>
-          <dt>包班</dt><dd>同事／朋友 3–8 人，自選平日下午日期</dd>
+          <dt>包班</dt><dd>朋友／同事 3–8 人，自選平日下午日期</dd>
         </dl>
         <div class="ev-cta">
           <a class="btn btn-gold ev-open" href="/events/relax/">詳情及報名 →</a>
@@ -1531,10 +1531,10 @@ document.querySelectorAll('.yt[data-yt]').forEach(el=>{
   document.querySelectorAll('[data-ev-end]').forEach(el=>{
     if(now>Date.parse(el.dataset.evEnd)) el.classList.add('past');
   });
-  // 公開班系列：日期框顯示下一班
+  // 公開班系列：日期框顯示下一個仲報得嘅班（開班前 3 日截止）
   const WD='日一二三四五六';
   document.querySelectorAll('[data-ev-dates]').forEach(el=>{
-    const nx=el.dataset.evDates.split(',').find(d=>Date.parse(d+'T17:00:00+08:00')>now);
+    const nx=el.dataset.evDates.split(',').find(d=>Date.parse(d+'T23:59:59+08:00')-3*864e5>now);
     if(!nx)return;const [y,m,d]=nx.split('-').map(Number);const b=el.querySelector('.ev-date b'),sp=el.querySelector('.ev-date span');
     if(b)b.textContent=m+'月'+d+'日';if(sp)sp.textContent='星期'+WD[new Date(y,m-1,d).getDay()];
   });
