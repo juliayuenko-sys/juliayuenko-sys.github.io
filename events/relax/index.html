@@ -93,6 +93,8 @@ section+section{border-top:1px solid var(--line)}
 .dates li.is-next{border-color:var(--green)}
 .dates li.is-next::after{content:"下一班";display:inline-block;margin-top:4px;font-size:.72rem;font-weight:700;color:#fff;background:var(--green);border-radius:999px;padding:1px 9px}
 .dates li.past{display:none}
+.dates .tag{display:inline-block;margin:4px 6px 0 0;font-style:normal;font-size:.72rem;font-weight:700;color:#8A4B1F;background:#F9ECE0;border-radius:999px;padding:1px 9px}
+.dates li.closed .tag{display:none}
 .dates li.closed{opacity:.6}
 .dates li.closed::after{content:"已截止報名";display:inline-block;margin-top:4px;font-size:.72rem;font-weight:700;color:var(--muted);background:var(--mist);border-radius:999px;padding:1px 9px}
 .bul{padding-left:1.2em}
@@ -179,7 +181,7 @@ details p{padding:0 16px 14px}
         <li><small>費用</small><b>HK$480 一位，材料、茶點、講義全包</b></li>
         <li><small>地點</small><b>銅鑼灣登龍街 1 號金朝陽中心 2 期 20 樓</b></li>
       </ul>
-      <p class="next hide-ended" id="nextLine">下一班：<b>2026 年 12 月 9 日（三）2:00–5:00pm</b><br><span id="nextClose">12/6（日）截止報名</span>　<a href="#dates">睇所有日期 ↓</a></p>
+      <p class="next hide-ended" id="nextLine">下一班：<b>2026 年 12 月 30 日（三）2:00–5:00pm</b><br><span id="nextClose">12/27（日）截止報名</span>　<a href="#dates">睇所有日期 ↓</a></p>
       <p class="next ended-msg">今季公開班已完結，歡迎<a href="#private">朋友／同事包班</a>。</p>
       <div class="cta">
         <a class="btn btn-main" href="https://tally.so/r/zEDkBZ" target="_blank" rel="noopener">立即報名</a>
@@ -236,9 +238,9 @@ details p{padding:0 16px 14px}
     <ul class="dates" id="dateList">
       <li data-end="2026-12-09T17:00:00+08:00" data-close="2026-12-06T23:59:59+08:00" data-close-label="12/6（日）" data-label="2026 年 12 月 9 日（三）2:00–5:00pm" data-short="12/9（三）"><b>12 月 9 日（三）</b><span>2026 · 2:00–5:00pm</span></li>
       <li data-end="2026-12-30T17:00:00+08:00" data-close="2026-12-27T23:59:59+08:00" data-close-label="12/27（日）" data-label="2026 年 12 月 30 日（三）2:00–5:00pm" data-short="12/30（三）"><b>12 月 30 日（三）</b><span>2026 · 2:00–5:00pm</span></li>
-      <li data-end="2027-01-08T17:00:00+08:00" data-close="2027-01-05T23:59:59+08:00" data-close-label="1/5（二）" data-label="2027 年 1 月 8 日（五）2:00–5:00pm" data-short="1/8（五）"><b>1 月 8 日（五）</b><span>2027 · 2:00–5:00pm</span></li>
+      <li data-end="2027-01-08T17:00:00+08:00" data-close="2027-01-05T23:59:59+08:00" data-close-label="1/5（二）" data-label="2027 年 1 月 8 日（五）2:00–5:00pm" data-short="1/8（五）"><b>1 月 8 日（五）</b><span>2027 · 2:00–5:00pm</span><em class="tag">快滿</em></li>
       <li data-end="2027-01-27T17:00:00+08:00" data-close="2027-01-24T23:59:59+08:00" data-close-label="1/24（日）" data-label="2027 年 1 月 27 日（三）2:00–5:00pm" data-short="1/27（三）"><b>1 月 27 日（三）</b><span>2027 · 2:00–5:00pm</span></li>
-      <li data-end="2027-02-03T17:00:00+08:00" data-close="2027-01-31T23:59:59+08:00" data-close-label="1/31（日）" data-label="2027 年 2 月 3 日（三）2:00–5:00pm" data-short="2/3（三）"><b>2 月 3 日（三）</b><span>2027 · 2:00–5:00pm</span></li>
+      <li data-end="2027-02-03T17:00:00+08:00" data-close="2027-01-31T23:59:59+08:00" data-close-label="1/31（日）" data-label="2027 年 2 月 3 日（三）2:00–5:00pm" data-short="2/3（三）"><b>2 月 3 日（三）</b><span>2027 · 2:00–5:00pm</span><em class="tag">多人查詢</em><em class="tag">農曆年前最後一班</em></li>
       <li data-end="2027-02-26T17:00:00+08:00" data-close="2027-02-23T23:59:59+08:00" data-close-label="2/23（二）" data-label="2027 年 2 月 26 日（五）2:00–5:00pm" data-short="2/26（五）"><b>2 月 26 日（五）</b><span>2027 · 2:00–5:00pm</span></li>
       <li data-end="2027-03-05T17:00:00+08:00" data-close="2027-03-02T23:59:59+08:00" data-close-label="3/2（二）" data-label="2027 年 3 月 5 日（五）2:00–5:00pm" data-short="3/5（五）"><b>3 月 5 日（五）</b><span>2027 · 2:00–5:00pm</span></li>
       <li data-end="2027-03-10T17:00:00+08:00" data-close="2027-03-07T23:59:59+08:00" data-close-label="3/7（日）" data-label="2027 年 3 月 10 日（三）2:00–5:00pm" data-short="3/10（三）"><b>3 月 10 日（三）</b><span>2027 · 2:00–5:00pm</span></li>
@@ -368,7 +370,7 @@ details p{padding:0 16px 14px}
 </footer>
 
 <div class="bar">
-  <div class="t hide-ended"><b>HK$480 全包</b><span id="barNext">下一班 12/9（三）</span></div>
+  <div class="t hide-ended"><b>HK$480 全包</b><span id="barNext">下一班 12/30（三）</span></div>
   <div class="t ended-msg"><b>今季公開班已完結</b>歡迎包班</div>
   <a class="btn btn-main hide-ended" href="https://tally.so/r/zEDkBZ" target="_blank" rel="noopener">立即報名</a>
   <a class="btn btn-main ended-msg" href="#private">包班</a>
